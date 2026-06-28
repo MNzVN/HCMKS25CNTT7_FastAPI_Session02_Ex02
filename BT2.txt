@@ -1,0 +1,47 @@
+Phần 1: Phân tích lỗi
+1. Endpoint hiện tại trong source code là gì?
+
+Endpoint hiện tại là:
+
+GET /student
+
+Được khai báo tại:
+
+@app.get("/student")
+2. Vì sao khi gọi GET /students lại bị lỗi 404 Not Found?
+
+Vì trong source code không có route /students.
+
+Chương trình chỉ khai báo:
+
+@app.get("/student")
+
+nên khi gọi:
+
+GET /students
+
+FastAPI không tìm thấy endpoint nên trả về 404 Not Found.
+
+3. Vì sao tên endpoint /student chưa phù hợp?
+
+Vì endpoint này dùng để lấy danh sách sinh viên.
+
+Theo quy ước RESTful, khi trả về nhiều đối tượng nên dùng danh từ số nhiều:
+
+/students
+
+thay vì
+
+/student
+4. Vì sao return students[0] chưa đúng yêu cầu nghiệp vụ?
+
+Dòng lệnh:
+
+return students[0]
+
+chỉ trả về sinh viên đầu tiên.
+
+Trong khi yêu cầu là trả về toàn bộ danh sách sinh viên.
+
+5. API đúng theo yêu cầu khách hàng nên có đường dẫn là gì?
+GET /students
